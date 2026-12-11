@@ -152,6 +152,7 @@ export function contactParticles(firstShape,{form=contactForm,contained=false}={
     const target = shapes.get(shape)
     const damping = Math.exp(-dt*5.4)
 
+    let collisionEnergy = 0
     grains.forEach((grain,i)=>{
       const {origin,phase,latitude,radius,release,size,current,drift,velocity} = grain
       const destination = target[i]
@@ -187,6 +188,7 @@ export function contactParticles(firstShape,{form=contactForm,contained=false}={
           if(distance>=width)continue
           const weight=1-smoothstep(distance,.012,width)
           const kick=weight*(.029+.66*strength)*Math.min(1,length/.074)
+          collisionEnergy += kick
           const twist=Math.sin(phase+along*13+time*2.6)
           const directionX=dx/length, directionY=dy/length
           velocity.x+=kick*(directionX*.77-directionY*twist*.52+sideX*4)
@@ -239,6 +241,7 @@ export function contactParticles(firstShape,{form=contactForm,contained=false}={
       light.setX(i,Math.min(1,grain.glow+(1-birth)*birth*.52))
     })
     light.needsUpdate=mesh.instanceMatrix.needsUpdate=true
+    return Math.min(1, collisionEnergy / 24)
   }
   return mesh
 }

@@ -243,7 +243,8 @@ export async function start(canvas, skills, controls) {
     const strokes=chapter<.22 ? projectStrokes(monolith.neurons) : []
     monolith.lightNeurons(formation,strokes,time,dt,reduced)
     if(monolith.neurons.visible){
-      monolith.neurons.animate('neurons',1,strokes,dt,time,reduced,formation)
+      const energy=monolith.neurons.animate('neurons',1,strokes,dt,time,reduced,formation)
+      if(energy)controls.grainSound(energy,pointer.x)
     }
     seeds.begin(chapter,optics.bufferSize.value.y)
     exhibits.forEach(({crystal, label, halves}, i) => {
@@ -338,7 +339,8 @@ export async function start(canvas, skills, controls) {
       sculpture.position.y = .046
       sculpture.rotation.y = -.27 + .16 * Math.sin(time * .51) + pointer.x * .19
       const strokes=exit>.80 ? projectStrokes(sculpture) : []
-      sculpture.animate(controls.contactShape(),controls.contactDirection(),strokes,dt,time,reduced,ease((exit-.38)/.59))
+      const energy=sculpture.animate(controls.contactShape(),controls.contactDirection(),strokes,dt,time,reduced,ease((exit-.38)/.59))
+      if(energy)controls.grainSound(energy,pointer.x)
     }
 
 

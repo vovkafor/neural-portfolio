@@ -1,5 +1,5 @@
 import {skills} from './skills.js?v=27'
-import {ambience} from './sound.js?v=27'
+import {ambience} from './sound.js?v=32'
 import {initGuide} from './guide.js'
 const $=id=>document.getElementById(id),audio=ambience()
 const contacts = [
@@ -26,7 +26,9 @@ function go(i,instant=false){
 function link(label,i){const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(i);$('list').append(b)}
 link('Ice monolith',-1);skills.forEach((s,i)=>link(s.name,i));link('Contact',7)
 function chooseContact(index, direction = 1) {
- contactIndex = (index + contacts.length) % contacts.length
+ const next = (index + contacts.length) % contacts.length
+ if(next !== contactIndex)audio.shatter(direction)
+ contactIndex = next
  contactDirection = direction
  const {name, url} = contacts[contactIndex]
  $('contact-link').href = url
@@ -79,7 +81,17 @@ function frame(q,entry,flash=0,exit=0){
 }
 $('home').onclick=()=>go(-1);$('explore').onclick=explore
 $('menuButton').onclick=()=>$('menu').showModal();$('close').onclick=()=>$('menu').close()
-$('sound').onclick=async()=>{const on=await audio.toggle();$('sound').textContent=on?'◁  Sound: On':'◁× Sound: Off';$('sound').setAttribute('aria-pressed',String(on))}
+$('sound').onclick=async()=>{
+ const button=$('sound')
+ button.disabled=true
+ try {
+  const on=await audio.toggle()
+  button.textContent=on?'◁  Sound: On':'◁× Sound: Off'
+  button.setAttribute('aria-pressed',String(on))
+ } finally {
+  button.disabled=false
+ }
+}
 document.onvisibilitychange=()=>audio.visibility()
 window.onkeydown=e=>{
  if(document.querySelector('dialog[open]')||!$('guide').hidden)return
@@ -110,7 +122,7 @@ function boot(progress, stage) {
 }
 try {
  boot(.22,'Loading scene')
- await (await import('./vendor/scene.js?v=27')).start($('space'),skills,{
+ await (await import('./vendor/scene.js?v=32')).start($('space'),skills,{
   index:()=>id,progress,frame,boot,explore,
   contactShape:()=>contacts[contactIndex].key,contactDirection:()=>contactDirection,open:()=>detailsActive,
   intro:value=>{
@@ -118,7 +130,8 @@ try {
     document.body.classList.toggle('opening-scene',value<.999)
   },
   unfold,
-  iceSound: close=>audio.ice(close)
+  iceSound: close=>audio.ice(close),
+  grainSound: (strength, pan)=>audio.grains(strength, pan)
  })
 } catch(e) {
  console.error(e)
