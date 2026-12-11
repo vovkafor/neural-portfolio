@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152235">
+<title>Volodymyr Formanchuk · AI / LLM Engineer</title>
+<meta name="description" content="Explore Volodymyr Formanchuk’s work in AI agents, retrieval, fine-tuning, visual QA and reliable automation. Projects, source code and CV.">
+<link rel="icon" href="assets/vf.svg">
+<link rel="stylesheet" href="style.css?v=27">
+</head>
+<body class="opening-scene">
+<div id="scene-loading" role="status" aria-label="Loading 3D portfolio">
+  <div class="loading-content"><span class="loading-mark" aria-hidden="true">VF</span>
+    <span id="loading-stage">Loading scene</span>
+    <span class="loading-line" aria-hidden="true"></span>
+  </div>
+</div>
+<noscript><style>#scene-loading{display:none}</style></noscript>
+<canvas id="space" aria-label="Scroll to explore the ice monolith, seven skills and contacts"></canvas>
+<header><button id="home" aria-label="Return to the monolith">VF</button><div id="credit">Volodymyr Formanchuk<br>AI / LLM Engineer</div></header>
+<div id="manifest"><em>AI engineering</em><br><br>AI agents, retrieval systems and model evaluation. Explore the projects behind each skill.</div>
+<button id="sound" aria-pressed="false">◁× Sound: Off</button>
+<button id="menuButton" aria-label="Open navigation">Index</button>
+<h1 id="caption" class="sr-only" hidden></h1><button id="explore" hidden>Click to explore</button>
+<nav id="contacts" aria-label="Contacts" hidden>
+  <button id="contact-prev" class="contact-arrow" type="button" aria-label="Previous contact"><svg viewBox="0 0 100 22" aria-hidden="true"><path d="M98 15H3l11-9"/></svg></button>
+  <a id="contact-link" aria-live="polite"></a>
+  <button id="contact-next" class="contact-arrow" type="button" aria-label="Next contact"><svg viewBox="0 0 100 22" aria-hidden="true"><path d="M2 15h95L86 6"/></svg></button>
+</nav>
+<dialog id="detail"></dialog>
+<dialog id="menu"><button id="close" aria-label="Close">×</button><small>Explore skills</small><button id="ask" aria-expanded="false">Ask about my work</button><div id="list"></div><a href="mailto:vovaformanchuk@icloud.com">Email</a> · <a href="assets/Volodymyr-Formanchuk-CV.pdf">CV</a> · <a href="https://www.linkedin.com/in/volodymyr-formanchuk-296994382/">LinkedIn</a></dialog>
+  <aside id="guide" hidden aria-label="Portfolio guide" data-lenis-prevent>
+   <button id="dismiss" aria-label="Close guide">×</button>
+   <h2>Ask about my work</h2>
+   <form id="question"><input id="query" aria-label="Question about projects" placeholder="Ask about a skill or role…" maxlength="360" required autocomplete="off"><button type="submit">Ask</button></form>
+   <div class="examples"><button data-query="Show me RAG and local agents">RAG and local agents</button><button data-query="What evidence is there for a Lead AI Engineer role?">Lead experience</button></div>
+   <p id="answer" aria-live="polite"></p><div id="sources"></div>
+   <small id="engine">Local project search · English / Русский</small>
+   <button id="loadModel">Enable on-device Qwen · ~400 MB download</button>
+  </aside>
+<script type="module" src="app.js?v=27"></script></body></html>
