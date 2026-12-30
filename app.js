@@ -123,7 +123,7 @@ function boot(progress, stage) {
 }
 try {
  boot(.22,'Loading scene')
- await (await import('./vendor/scene.js?v=33')).start($('space'),skills,{
+ await (await import('./vendor/scene.js?v=34')).start($('space'),skills,{
   index:()=>id,progress,frame,boot,explore,
   contactShape:()=>contacts[contactIndex].key,contactDirection:()=>contactDirection,open:()=>detailsActive,
   intro:value=>{
