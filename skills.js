@@ -24,8 +24,8 @@ export const skills = [
  text:'I test changes to prompts, models and retrieval before release. Each failed check includes the question, answer and evidence.',
  proof:'On ten synthetic scenarios the release check caught all three deliberate regressions and passed the corrected version.',
  tech:'GitHub Actions · Regression testing · RAG',demo:'https://vovkafor.github.io/llm-release-gate/',action:'Try demo'},
- {id:'automation',name:'Automation',point:[.57,.38],side:1,row:1,project:'Routine Studio',repo:'routine-studio',
- text:'I turn repeated browser actions into workflows that people can inspect and rehearse before anything changes.',
- proof:'Across 18 synthetic scenarios, the tool found all 11 repeatable workflows without false positives. Every dry run matched the expected steps.',
- tech:'Python · Workflow discovery · Local LLMs',demo:'https://vovkafor.github.io/routine-studio/',action:'Try demo'}
+ {id:'automation',name:'QA Automation',point:[.57,.38],side:1,row:1,project:'Quality Gate Lab',repo:'neural-portfolio/tree/main/quality-gate-lab',
+ text:'I design browser, API and AI regression checks around explicit product contracts, with reproducible evidence and release gates.',
+ proof:'The lab includes a healthy candidate and planted faults in checkout totals, grounded answers and injection handling. Run the checks and review the evidence.',
+ tech:'Playwright · Node.js · API contracts · AI evaluation',demo:'qa-lab/',action:'Run live demo',related:'https://vovkafor.github.io/routine-studio/'}
 ];
