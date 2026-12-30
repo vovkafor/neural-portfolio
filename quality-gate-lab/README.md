@@ -56,4 +56,10 @@ GitHub Actions runs deterministic tests, HTTP contracts and Chromium end-to-end 
 
 ## Verification notes
 
-Eight deterministic unit/evaluator checks passed in the authoring environment. The environment denied creation of a localhost listener (`EPERM`), so HTTP and browser execution were not verified there; the CI workflow is provided to execute them on a normal runner. No fabricated test passes, timings or model accuracy are reported.
+Verified on 30 December 2026:
+- 8/8 deterministic checks passed locally and in CI.
+- 9/9 real HTTP contract tests passed in GitHub Actions.
+- Live GitHub Pages baseline: 8 passed, 0 failed. Regression candidate: 3 passed, 5 failed, release blocked.
+- The initial CI run could not install Chromium because ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The workflow pins Ubuntu 24.04. Inspect the latest Actions run for browser evidence.
+
+The live model adapter has not been executed against an installed model. No fabricated test passes, timings or model accuracy are reported.

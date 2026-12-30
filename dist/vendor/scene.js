@@ -4426,7 +4426,7 @@ float fb(vec2 p){return .48*noise(p)+.26*noise(p*2.13)+.15*noise(p*4.71)+.08*noi
         void main() {
           vec3 n = normalize(N), v = normalize(V);
           float grazing = 1. - clamp(dot(n,v),0.,1.);
-          float rim = pow(grazing,3.6);
+          float rim = pow(grazing,2.0);
           float shoulder = smoothstep(.36,.56,p.y);
           float heel = 1.-smoothstep(-.40,-.21,p.y);
           vec2 q = vec2(p.x+p.z*.78,p.y+p.z*.31);
@@ -4446,10 +4446,10 @@ float fb(vec2 p){return .48*noise(p)+.26*noise(p*2.13)+.15*noise(p*4.71)+.08*noi
           vec3 image = texture2D(backdrop,clamp(uv+shift,.001,.999)).rgb;
           vec3 surface = image*vec3(.95,1.02,1.06);
           float skimming = spec*.13 + returnLight*.12 + rime*.16 + fracture*.07;
-          surface += vec3(.37,.64,.76)*(skimming+rim*.25+field*(shoulder*.22+heel*.09));
+          surface += vec3(.37,.64,.76)*(skimming+rim*.80+field*(shoulder*.22+heel*.09));
           surface += vec3(.56,.82,1.)*edge*(.63+.08*sin(time*.65+p.y*4.));
-          float opacity=.075+rim*.27+skimming*.28+heel*.06+field*(rim*.19+rime*.17);
-          gl_FragColor = vec4(surface,clamp(formed*opacity+edge*.50,0.,.61));
+          float opacity=.10+rim*.62+skimming*.28+heel*.06+field*(rim*.19+rime*.17);
+          gl_FragColor = vec4(surface,clamp(formed*opacity+edge*.50,0.,.82));
         }`}));return p.renderOrder=4,t.add(p),{end:t,glass:p,revealChamber(v,S){let M=it.smoothstep;m.forEach(({segment:w,glow:A},R)=>{let P=M(v,.09+R*.046,.29+R*.057),y=1-M(v,.63+R*.012,.97);w.position.y=A.position.y=.63+(1-P)*(.22+R*.04),w.rotation.y=A.rotation.y=(1-P)*(.2+R*.07),w.material.opacity=P*(.135+y*.74),A.material.opacity=P*(.065+y*.13)}),s.material.opacity=M(v,.43,.75),r.material.opacity=M(v,.49,.81),o.material.uniforms.opacity.value=r.material.opacity,o.material.uniforms.charge.value=M(v,.58,.94),c.material.opacity=.86*M(v,.48,.87),h.material.opacity=.34*M(v,.52,.89),u.material.opacity=.28*M(v,.65,.94),p.visible=v>.2,p.material.uniforms.reveal.value=M(v,.2,.77),p.material.uniforms.field.value=1-M(v,.65,.96),p.material.uniforms.time.value=S}}}function Cu(i,e){let n=new ct,s=new yt(new Float32Array(e*18*3),3),r=new yt(new Float32Array(e*18),1);n.setAttribute("position",s),n.setAttribute("strength",r);let a=new kn(n,new Ke({transparent:!0,depthWrite:!1,blending:Lt,uniforms:{pixels:{value:1}},vertexShader:`
       attribute float strength; uniform float pixels; varying float energy;
       void main(){
