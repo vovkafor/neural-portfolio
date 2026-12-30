@@ -1,0 +1,20 @@
+{
+  "name": "quality-gate-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/domain.test.mjs",
+    "e2e": "node --test tests/browser.test.mjs",
+    "verify": "npm test && npm run contract && npm run e2e",
+    "start": "node server.mjs",
+    "contract": "node --test tests/contracts.test.mjs",
+    "eval:ollama": "node eval-ollama.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

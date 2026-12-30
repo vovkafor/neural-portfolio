@@ -223,7 +223,7 @@ export function contactParticles(firstShape,{form=contactForm,contained=false}={
         position.y=(contained ? position.y*birth : (.46-.11*Math.sin(phase*2)**2)*(1-birth)+position.y*birth)
       }
       if(contained)position.clampScalar(-.575,.575)
-      else position.y=clamp(position.y,-.436,.473)
+      else position.y=clamp(position.y,-.405,.473)
       const radial=Math.hypot(position.x,position.z)
       const wall=.65-.098*smoothstep(position.y,.26,.475)
       if(!contained && radial>wall){

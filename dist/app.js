@@ -1,4 +1,4 @@
-import {skills} from './skills.js?v=27'
+import {skills} from './skills.js?v=28'
 import {ambience} from './sound.js?v=32'
 import {initGuide} from './guide.js'
 const $=id=>document.getElementById(id),audio=ambience()
@@ -49,6 +49,7 @@ function explore(){
  const s=skills[id],detail=$('detail')
  if(!s||detail.open)return
  const links='<a target="_blank" rel="noopener" href="https://github.com/vovkafor/'+s.repo+'">View on GitHub</a>'
+   +(s.related?' <a target="_blank" rel="noopener" href="'+s.related+'">Routine Studio</a>':'')
    +(s.demo?' <a target="_blank" rel="noopener" href="'+s.demo+'">'+s.action+'</a>':'')
  detail.innerHTML='<article class="project-story"><button id="return" type="button" aria-label="Close project">×</button><h1 id="project-title">'+s.name+'</h1><p>'+s.text+'</p><small>'+s.tech+'</small><h2>'+s.project+'</h2><p>'+s.proof+'</p><nav aria-label="Project links">'+links+'</nav></article>'
 
@@ -122,7 +123,7 @@ function boot(progress, stage) {
 }
 try {
  boot(.22,'Loading scene')
- await (await import('./vendor/scene.js?v=32')).start($('space'),skills,{
+ await (await import('./vendor/scene.js?v=33')).start($('space'),skills,{
   index:()=>id,progress,frame,boot,explore,
   contactShape:()=>contacts[contactIndex].key,contactDirection:()=>contactDirection,open:()=>detailsActive,
   intro:value=>{

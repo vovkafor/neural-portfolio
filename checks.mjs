@@ -8,7 +8,7 @@ test('seven unique skill routes and valid map points',()=>{
  assert.equal(new Set(skills.map(s=>s.id)).size,7)
  for(const s of skills){
   assert.ok(s.point.every(n=>n>0&&n<1))
-  assert.match(s.repo,/^[a-z0-9-]+$/)
+  assert.match(s.repo,/^[a-z0-9-]+(?:\/tree\/main\/[a-z0-9-]+)?$/)
   assert.ok(s.text&&s.proof&&s.project&&s.tech)
   if(s.demo?.startsWith('assets/'))assert.ok(statSync('dist/'+s.demo).size>0)
  }
@@ -91,4 +91,27 @@ test('the camera travels forward and keeps the target ahead throughout the scrol
       assert.deepEqual(target.toArray(), track.crystals[i].toArray())
     }
   }
+})
+
+import {Matrix4} from 'three'
+import {contactParticles} from './tools/exhibits.js'
+test('contact beads stay within the physical chamber including their radius',()=>{
+ const old=globalThis.window
+ globalThis.window={innerWidth:320}
+ try{
+  for(const height of [-3,3]){
+   const form=(_,n)=>Array.from({length:n},()=>({point:new Vector3(3,height,3),normal:new Vector3(0,1,0),depth:1}))
+   const mesh=contactParticles('test',{form})
+   mesh.animate('test',1,[],.016,0,true,1)
+   const matrix=new Matrix4()
+   for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,matrix)
+    const [x,y,z]=matrix.elements.slice(12,15),r=matrix.elements[0]*1.04
+    assert.ok(y*1.04+.046-r>-.399,'bead below deck')
+    assert.ok(y*1.04+.046+r<.63,'bead above crown')
+    assert.ok(Math.hypot(x,z)*1.04+r<.697,'bead beyond wall')
+   }
+   mesh.geometry.dispose();mesh.material.dispose()
+  }
+ }finally{if(old===undefined)delete globalThis.window;else globalThis.window=old}
 })

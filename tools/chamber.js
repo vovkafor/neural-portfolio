@@ -119,9 +119,9 @@ export function contactChamber(scene, optics) {
           vec3 image = texture2D(backdrop,clamp(uv+shift,.001,.999)).rgb;
           vec3 surface = image*vec3(.95,1.02,1.06);
           float skimming = spec*.13 + returnLight*.12 + rime*.16 + fracture*.07;
-          surface += vec3(.37,.64,.76)*(skimming+rim*.13+field*(shoulder*.22+heel*.09));
+          surface += vec3(.37,.64,.76)*(skimming+rim*.25+field*(shoulder*.22+heel*.09));
           surface += vec3(.56,.82,1.)*edge*(.63+.08*sin(time*.65+p.y*4.));
-          float opacity=.013+rim*.051+skimming*.12+heel*.020+field*(rim*.19+rime*.17);
+          float opacity=.075+rim*.27+skimming*.28+heel*.06+field*(rim*.19+rime*.17);
           gl_FragColor = vec4(surface,clamp(formed*opacity+edge*.50,0.,.61));
         }`
     }))

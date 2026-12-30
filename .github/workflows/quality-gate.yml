@@ -1,0 +1,38 @@
+name: Quality Gate Lab
+on:
+  push:
+    paths:
+      - quality-gate-lab/**
+      - .github/workflows/quality-gate.yml
+  pull_request:
+    paths:
+      - quality-gate-lab/**
+      - .github/workflows/quality-gate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: quality-gate-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: quality-gate-lab/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run contract
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-evidence
+          path: quality-gate-lab/artifacts/
+          if-no-files-found: warn
