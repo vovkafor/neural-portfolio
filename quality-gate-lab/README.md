@@ -60,6 +60,6 @@ Verified on 30 December 2026:
 - 8/8 deterministic checks passed locally and in CI.
 - 9/9 real HTTP contract tests passed in GitHub Actions.
 - Live GitHub Pages baseline: 8 passed, 0 failed. Regression candidate: 3 passed, 5 failed, release blocked.
-- The initial CI run could not install Chromium because ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The workflow pins Ubuntu 24.04. Inspect the latest Actions run for browser evidence.
+- The initial CI run could not install Chromium because ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. After pinning Ubuntu 24.04, CI passed all 18 tests (8 domain/evaluator + 9 HTTP + 1 Playwright browser test covering both candidates). [Verified CI run](https://github.com/vovkafor/neural-portfolio/actions/runs/52652553357) · [Screenshots, traces and videos](https://github.com/vovkafor/neural-portfolio/actions/runs/52652553357/artifacts/18198429949).
 
 The live model adapter has not been executed against an installed model. No fabricated test passes, timings or model accuracy are reported.
